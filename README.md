@@ -3,6 +3,8 @@
 A MEAN-stack personal portfolio with separate Angular and Express applications.
 Public portfolio content is read from MongoDB through the REST API.
 
+Live site: https://ahmed-zakaria-portfolio.vercel.app
+
 ## Project layout
 
 ```text

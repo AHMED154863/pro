@@ -18,8 +18,8 @@ import {
   SubmittedContactMessage,
 } from '../models/portfolio.models';
 
-const API_BASE_URL = 'http://localhost:3001/api/v1';
-const API_ORIGIN = 'http://localhost:3001';
+const API_BASE_URL = '/api/v1';
+const API_ORIGIN = '';
 
 @Injectable({ providedIn: 'root' })
 export class PortfolioApiService {

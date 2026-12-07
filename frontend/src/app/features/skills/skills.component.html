@@ -19,18 +19,6 @@
                   @for (skill of categorySkills; track skill._id) {
                     <div class="skill-row">
                       <span>{{ skill.name }}</span>
-                      @if (skill.proficiency !== undefined) {
-                        <div
-                          class="skill-meter"
-                          role="meter"
-                          [attr.aria-valuenow]="skill.proficiency"
-                          aria-valuemin="0"
-                          aria-valuemax="100"
-                          [attr.aria-label]="skill.name + ' proficiency'"
-                        >
-                          <span [style.width.%]="skill.proficiency"></span>
-                        </div>
-                      }
                     </div>
                   }
                 </div>
