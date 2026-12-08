@@ -1,9 +1,15 @@
 # Ahmed Zakaria Rashad - Portfolio
 
-A MEAN-stack personal portfolio with separate Angular and Express applications.
-Public portfolio content is read from MongoDB through the REST API.
+**What it does:** Personal portfolio site. The Angular front end reads public portfolio content (profile, projects, skills, experience) from MongoDB through an Express REST API.
 
-Live site: https://ahmed-zakaria-portfolio.vercel.app
+**How to run it:** Start MongoDB, then run `npm ci` and `npm run dev` in `backend/` (API on http://localhost:3001), and `npm ci` and `npm start` in `frontend/` (site on http://localhost:4200). Full steps and environment variables below.
+
+**Stack:** Angular 22 (standalone components, TypeScript) · Express 5 + Mongoose 9 on MongoDB · Bootstrap 5 · Vitest
+
+A MEAN-stack personal portfolio with separate Angular and Express applications.
+Public portfolio content is read from MongoDB through the REST API. Do not add
+work experience, certifications, achievements, or project details without
+Ahmed's input.
 
 ## Project layout
 
