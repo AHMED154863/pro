@@ -21,6 +21,17 @@ import {
 const API_BASE_URL = '/api/v1';
 const API_ORIGIN = '';
 
+// Display order of the four portfolio projects, as reviewed.
+const PROJECT_ORDER = ['nova-mean-store', 'small-store', 'job-tracker', 'personal-portfolio'];
+
+function orderProjects(projects: Project[]): Project[] {
+  const rank = (project: Project) => {
+    const index = PROJECT_ORDER.indexOf(project.slug);
+    return index === -1 ? PROJECT_ORDER.length : index;
+  };
+  return [...projects].sort((left, right) => rank(left) - rank(right));
+}
+
 @Injectable({ providedIn: 'root' })
 export class PortfolioApiService {
   private readonly http = inject(HttpClient);
@@ -119,7 +130,7 @@ export class PortfolioApiService {
     this.projectsState.next({ status: 'loading' });
     this.http.get<ApiResponse<Project[]>>(`${API_BASE_URL}/projects`).subscribe({
       next: (response) => {
-        this.projectsState.next({ status: 'loaded', data: response.data });
+        this.projectsState.next({ status: 'loaded', data: orderProjects(response.data) });
       },
       error: (error: HttpErrorResponse) => {
         this.projectsState.next({

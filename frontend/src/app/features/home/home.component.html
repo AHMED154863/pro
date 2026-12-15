@@ -77,7 +77,9 @@
       <a class="text-link" routerLink="/about">More about me <span aria-hidden="true">→</span></a>
     </div>
     @if (profile$ | async; as profileState) {
-      @if (profileState.status === 'loaded' && profileState.data.professionalSummary) {
+      @if (profileState.status === 'loaded' && profileState.data.careerJourney) {
+        <p class="section-intro">{{ profileState.data.careerJourney }}</p>
+      } @else if (profileState.status === 'loaded' && profileState.data.professionalSummary) {
         <p class="section-intro">{{ profileState.data.professionalSummary }}</p>
       } @else if (profileState.status === 'loaded') {
         <p class="empty-note">

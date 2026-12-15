@@ -4,3 +4,7 @@ node_modules/
 **/.env
 backend/uploads/*
 !backend/uploads/.gitkeep
+
+# local-only preview fixtures and rollback snapshots
+preview/
+backend/backups/

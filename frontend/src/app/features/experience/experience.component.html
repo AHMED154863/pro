@@ -2,9 +2,7 @@
   <section class="page-heading">
     <p class="eyebrow">Experience / Journey</p>
     <h1>Experience & learning</h1>
-    <p class="section-intro">
-      Work, internships, training, education, and certifications are loaded from the portfolio API.
-    </p>
+    <p class="section-intro">Two roles, training and a degree, in the order they happened.</p>
   </section>
 
   <section class="section-block">
@@ -24,7 +22,7 @@
               <span class="timeline-marker" aria-hidden="true"></span>
               <div class="timeline-copy">
                 <p class="eyebrow">
-                  {{ item.startDate | date: 'MMM yyyy' }} —
+                  {{ item.startDate | date: 'MMM yyyy' }} to
                   {{
                     item.isCurrent
                       ? 'Present'
@@ -76,7 +74,7 @@
                   @if (item.startDate) {
                     {{ item.startDate | date: 'yyyy' }}
                   }
-                  —
+                  to
                   @if (item.endDate) {
                     {{ item.endDate | date: 'yyyy' }}
                   }
