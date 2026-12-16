@@ -21,8 +21,9 @@ import {
 const API_BASE_URL = '/api/v1';
 const API_ORIGIN = '';
 
-// Display order of the four portfolio projects, as reviewed.
-const PROJECT_ORDER = ['nova-mean-store', 'small-store', 'job-tracker', 'personal-portfolio'];
+// Display order of the portfolio projects, as reviewed: the PostgreSQL project
+// first, then the two stores.
+const PROJECT_ORDER = ['job-tracker', 'nova-mean-store', 'nti-store'];
 
 function orderProjects(projects: Project[]): Project[] {
   const rank = (project: Project) => {
