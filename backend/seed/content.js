@@ -15,14 +15,14 @@ const Certification = require('../modules/certifications/model');
  * the repository without a manual admin pass. Editing the content here and
  * bumping CONTENT_VERSION is the way to change the live pages.
  */
-const CONTENT_VERSION = '2026-12-16-portfolio-v2';
+const CONTENT_VERSION = '2026-12-16-portfolio-v3';
 
 const profile = {
   name: 'Ahmed Zakaria',
   professionalTitle:
     'Junior full-stack developer, 14 client websites at Logic Design: React, Angular, Node.js',
   professionalSummary:
-    'I am a junior full-stack developer in Cairo with about a year of professional front-end experience. At Logic Design I built the front end of corporate websites for 14 clients; before that I shipped Vue.js components as an intern at Designido. On the client side I work in Angular and React, and on the server in Node.js, Express and SQL or MongoDB. I am looking for a junior full-stack role in Cairo, Giza or remote.',
+    'Junior full-stack developer in Cairo. At Logic Design I built the front end of corporate websites for 14 clients, I have taken freelance web development work since 2023, and I trained in the MEAN stack at the National Telecommunication Institute. On the client side I work in Angular and React, and on the server in Node.js, Express and SQL or MongoDB. I am looking for a junior full-stack role in Cairo, Giza or remote.',
   education: 'BSc Computer Science, Arab Open University, January 2026',
   careerJourney:
     'Designido, 2023: a three-month internship building reusable Vue.js components for a learning-centre platform and interactive features for a restaurant ordering app. Logic Design, October 2025 to April 2026: the front end of corporate websites for 14 clients, working across parallel projects in a six-person team. Since then: MEAN-stack training at the National Telecommunication Institute, and the three projects on this site, where I practise the server side.',
