@@ -11,6 +11,7 @@ const educationRoutes = require('./modules/education/routes');
 const certificationRoutes = require('./modules/certifications/routes');
 const messageRoutes = require('./modules/messages/routes');
 const adminRoutes = require('./modules/admin/routes');
+const { ensureContentSeeded } = require('./seed/content');
 
 const app = express();
 const uploadDirectory = path.join(__dirname, 'uploads');
@@ -23,10 +24,19 @@ function ensureDatabase() {
     return Promise.resolve();
   }
   if (!databaseConnection) {
-    databaseConnection = mongoose.connect(uri).catch((error) => {
-      databaseConnection = null;
-      throw error;
-    });
+    databaseConnection = mongoose
+      .connect(uri)
+      .then(() =>
+        // Keep the hosted content in step with seed/content.js. A failure here
+        // must not take the public API down, so it is logged and skipped.
+        ensureContentSeeded().catch((error) => {
+          console.error('Portfolio content seed failed:', error.message);
+        }),
+      )
+      .catch((error) => {
+        databaseConnection = null;
+        throw error;
+      });
   }
   return databaseConnection;
 }
