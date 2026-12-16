@@ -13,18 +13,16 @@
             <a class="btn btn-accent" routerLink="/projects"
               >Explore projects <span aria-hidden="true">→</span></a
             >
-            <a class="btn btn-outline-accent" routerLink="/contact">Contact me</a>
             @if (profileState.data.cvPath) {
-              <a
-                class="text-link"
-                [href]="assetUrl(profileState.data.cvPath)"
-                target="_blank"
-                rel="noopener"
-                >Download CV</a
+              <a class="btn btn-outline-accent" [href]="assetUrl(profileState.data.cvPath)" download
+                >Download CV (PDF)</a
               >
             }
           </div>
           <div class="social-links">
+            @if (profileState.data.email) {
+              <a [href]="'mailto:' + profileState.data.email">{{ profileState.data.email }}</a>
+            }
             @if (profileState.data.githubUsername) {
               <a
                 [href]="'https://github.com/' + profileState.data.githubUsername"
