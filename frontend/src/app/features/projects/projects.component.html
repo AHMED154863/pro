@@ -3,13 +3,14 @@
     <p class="eyebrow">Projects / Selected work</p>
     <h1>Projects</h1>
     <p class="section-intro">
-      Four projects, each labelled with what it is. Every card links to the code, and to a live demo
-      where one exists.
+      Three projects, each with a live demo. Every card opens the detail page: what it does, the stack,
+      and the one part that was hard.
     </p>
   </section>
 
   @if (projects$ | async; as projectState) {
     @if (projectState.status === 'loaded' && projectState.data.length > 0) {
+      @if (projectState.data.length > 3) {
       <form class="filter-panel" #filtersForm="ngForm" aria-label="Filter projects">
         <div class="filter-search">
           <label for="project-search">Search projects</label>
@@ -51,6 +52,7 @@
           </select>
         </div>
       </form>
+      }
       @let results = visibleProjects(projectState);
       @if (results.length > 0) {
         <div class="row g-4">
