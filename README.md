@@ -117,31 +117,37 @@ URL is `http://localhost:3001/api/v1`.
 
 ## Deployment
 
-**This workspace is not ready to deploy as a complete public application without
-deployment-specific configuration.**
+Live at <https://ahmed-zakaria-portfolio.vercel.app>. `vercel.json` deploys the two
+halves as separate services behind one domain: `frontend/` builds to
+`dist/frontend/browser` and serves the app, and `backend/` runs as an Express
+service under `/api/*`. The front end calls the API on the same origin
+(`/api/v1`), so there is no API URL to configure.
 
-1. The frontend currently uses the literal API URL
- `http://localhost:3001/api/v1` in
- `frontend/src/app/core/services/portfolio-api.service.ts`. Set it to the
- deployed HTTPS API origin and rebuild the frontend before hosting it.
-2. Install backend production dependencies with `npm ci --omit=dev` and start it
- with `npm start`. Set `MONGODB_URI` as a backend-only secret, `PORT` as required by the host,
- `FRONTEND_ORIGIN` to the exact public frontend origin, and `NODE_ENV=production`.
- Set `LOCAL_ADMIN_ENABLED=false` (or leave it unset). Never deploy the
- `.env.example` local-admin setting.
-3. Keep the API's CORS origin aligned with the deployed frontend. Use HTTPS for
- public traffic and restrict database access to the backend.
-4. Provide durable writable storage for `backend/uploads/`; uploaded profile
- images and CVs are stored on disk and their paths are kept in MongoDB.
-5. Do not enable public admin writes until a production identity provider and
- server-side authorization have been selected and implemented. The current
- admin has no login; Angular development routing and local backend checks are
- not production authentication.
-6. After configuring the frontend API URL, run `npm ci` and `npm run build` in
- `frontend/`, then publish `frontend/dist/frontend/browser/` using a static
- host configured to serve the Angular app's entry page for client-side routes.
- Do not publish `backend/.env` or private connection strings in frontend
- assets.
+Backend environment variables on the host: `MONGODB_URI` (secret), `PORT` as the
+host requires, `FRONTEND_ORIGIN` set to the public origin, `NODE_ENV=production`
+and `LOCAL_ADMIN_ENABLED` unset. The local admin has no login, so it stays off in
+production: the backend refuses to start if both are set, and every admin route
+answers 404 when it is disabled.
+
+Do not enable public admin writes until a production identity provider and
+server-side authorization exist. Angular development routing and the localhost
+check in `backend/middleware/local-admin.js` are not production authentication.
+
+`backend/uploads/` holds uploaded images and CVs on local disk, so it is for local
+development only; on a serverless host use `frontend/public/` for static assets
+(the CV and the project previews live there) or object storage.
+
+## Content
+
+The public pages are database-driven. `backend/seed/content.js` is the source of
+truth for what they show: the profile, the three projects, skills, experience,
+education and certifications. On the first request after a deploy,
+`ensureContentSeeded()` compares `CONTENT_VERSION` with the `contentversion`
+setting in MongoDB and writes the content when they differ, so the hosted site
+follows the repository. Change the content there and bump `CONTENT_VERSION`.
+
+Static assets referenced by that content live in `frontend/public/`:
+`Ahmed-Zakaria-CV.pdf` and the three project preview images.
 
 See [docs/architecture.md](./docs/architecture.md) for the architectural
 decisions and phase status.
