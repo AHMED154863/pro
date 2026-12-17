@@ -15,7 +15,7 @@ const Certification = require('../modules/certifications/model');
  * the repository without a manual admin pass. Editing the content here and
  * bumping CONTENT_VERSION is the way to change the live pages.
  */
-const CONTENT_VERSION = '2026-12-16-portfolio-v3';
+const CONTENT_VERSION = '2026-12-17-portfolio-v4';
 
 const profile = {
   name: 'Ahmed Zakaria',
@@ -108,6 +108,7 @@ const projects = [
     ],
     technologies: ['Angular', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Mongoose'],
     screenshots: ['/nti-store-preview.png'],
+    githubUrl: 'https://github.com/AHMED154863/nti-clothing-store',
     liveDemoUrl: 'https://nti-store.vercel.app',
   },
 ];
